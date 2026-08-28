@@ -39,6 +39,15 @@ function shuffleArray(array) {
   return array;
 }
 
+// --- Dynamic Slider Fill ---
+function updateSliderTrack() {
+  const min = lengthSlider.min || 6;
+  const max = lengthSlider.max || 32;
+  const val = lengthSlider.value;
+  const percentage = ((val - min) / (max - min)) * 100;
+  lengthSlider.style.background = `linear-gradient(to right, var(--accent-primary) 0%, var(--accent-primary) ${percentage}%, var(--card-border) ${percentage}%, var(--card-border) 100%)`;
+}
+
 // --- Evaluate Password Strength ---
 function evaluateStrength(length, hasUpper, hasLower, hasNum, hasSym) {
   let score = 0;
@@ -62,7 +71,6 @@ function evaluateStrength(length, hasUpper, hasLower, hasNum, hasSym) {
 
 // --- Update Strength UI ---
 function updateStrengthUI(strength) {
-  // Reset all classes
   strengthBars.className = 'strength-bars';
 
   if (!strength) {
@@ -142,12 +150,10 @@ async function copyToClipboard() {
   try {
     await navigator.clipboard.writeText(password);
 
-    // Visual feedback
     copyText.textContent = 'Copied!';
     copyBtn.style.borderColor = 'var(--strong-color)';
     copyBtn.style.color = 'var(--strong-color)';
 
-    // Reset button text after 2 seconds
     clearTimeout(copyTimeout);
     copyTimeout = setTimeout(() => {
       copyText.textContent = 'Copy';
@@ -175,6 +181,12 @@ function clearError() {
 // --- Event Listeners ---
 lengthSlider.addEventListener('input', (e) => {
   lengthValue.textContent = e.target.value;
+  updateSliderTrack();
+  generatePassword();
+});
+
+[uppercaseCheckbox, lowercaseCheckbox, numbersCheckbox, symbolsCheckbox].forEach((checkbox) => {
+  checkbox.addEventListener('change', generatePassword);
 });
 
 generateBtn.addEventListener('click', (e) => {
@@ -184,7 +196,8 @@ generateBtn.addEventListener('click', (e) => {
 
 copyBtn.addEventListener('click', copyToClipboard);
 
-// Auto-generate a password on initial page load
+// Initialize
 window.addEventListener('DOMContentLoaded', () => {
+  updateSliderTrack();
   generatePassword();
 });
