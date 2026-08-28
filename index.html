@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator | Secure & Customizable</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Password Generator</h1>
+    </header>
+
+    <div class="generator-card">
+      <!-- Output & Copy Section -->
+      <section class="display-section" aria-label="Generated password">
+        <input 
+          type="text" 
+          id="passwordDisplay" 
+          class="password-display" 
+          placeholder="Click Generate" 
+          readonly 
+          aria-label="Generated password output"
+        >
+        <button id="copyBtn" class="btn-copy" type="button" aria-label="Copy password to clipboard">
+          <span id="copyText">Copy</span>
+        </button>
+      </section>
+
+      <!-- Settings Section -->
+      <form class="settings-form" id="generatorForm" onsubmit="return false;">
+        <!-- Length Control -->
+        <div class="setting-group">
+          <div class="length-header">
+            <label for="lengthSlider">Character Length</label>
+            <span id="lengthValue" class="length-value">16</span>
+          </div>
+          <input 
+            type="range" 
+            id="lengthSlider" 
+            min="6" 
+            max="32" 
+            value="16" 
+            step="1"
+          >
+        </div>
+
+        <!-- Character Inclusions -->
+        <div class="checkbox-group">
+          <label class="checkbox-label" for="includeUppercase">
+            <input type="checkbox" id="includeUppercase" checked>
+            Include Uppercase Letters (A-Z)
+          </label>
+
+          <label class="checkbox-label" for="includeLowercase">
+            <input type="checkbox" id="includeLowercase" checked>
+            Include Lowercase Letters (a-z)
+          </label>
+
+          <label class="checkbox-label" for="includeNumbers">
+            <input type="checkbox" id="includeNumbers" checked>
+            Include Numbers (0-9)
+          </label>
+
+          <label class="checkbox-label" for="includeSymbols">
+            <input type="checkbox" id="includeSymbols" checked>
+            Include Symbols (!@#$%)
+          </label>
+        </div>
+
+        <!-- Strength Indicator -->
+        <div class="strength-meter" aria-live="polite">
+          <span class="strength-title">STRENGTH</span>
+          <div class="strength-rating">
+            <span id="strengthText" class="strength-text">-</span>
+            <div class="strength-bars" id="strengthBars">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error Container -->
+        <div id="errorMessage" class="error-message" role="alert" aria-hidden="true"></div>
+
+        <!-- Generate Button -->
+        <button type="submit" id="generateBtn" class="btn-generate">
+          Generate Password &rarr;
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
