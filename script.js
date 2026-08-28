@@ -16,6 +16,10 @@ const numbersCheckbox = document.getElementById('includeNumbers');
 const symbolsCheckbox = document.getElementById('includeSymbols');
 const generateBtn = document.getElementById('generateBtn');
 const errorMessage = document.getElementById('errorMessage');
+const copyBtn = document.getElementById('copyBtn');
+const copyText = document.getElementById('copyText');
+
+let copyTimeout = null;
 
 // --- Helper: CSPRNG Random Index ---
 function getSecureRandomInt(max) {
@@ -84,6 +88,35 @@ function generatePassword() {
   return finalPassword;
 }
 
+// --- Copy to Clipboard ---
+async function copyToClipboard() {
+  const password = passwordDisplay.value;
+
+  if (!password) {
+    showError('Generate a password first before copying.');
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(password);
+
+    // Visual feedback
+    copyText.textContent = 'Copied!';
+    copyBtn.style.borderColor = 'var(--strong-color)';
+    copyBtn.style.color = 'var(--strong-color)';
+
+    // Reset button text after 2 seconds
+    clearTimeout(copyTimeout);
+    copyTimeout = setTimeout(() => {
+      copyText.textContent = 'Copy';
+      copyBtn.style.borderColor = '';
+      copyBtn.style.color = '';
+    }, 2000);
+  } catch (err) {
+    showError('Failed to copy password to clipboard.');
+  }
+}
+
 // --- Error Helpers ---
 function showError(message) {
   errorMessage.textContent = message;
@@ -106,6 +139,8 @@ generateBtn.addEventListener('click', (e) => {
   e.preventDefault();
   generatePassword();
 });
+
+copyBtn.addEventListener('click', copyToClipboard);
 
 // Auto-generate a password on initial page load
 window.addEventListener('DOMContentLoaded', () => {
